@@ -83,22 +83,10 @@ section[id], header[id], article[id] { scroll-margin-top: 1.25rem; }
 }
 .identity { grid-area: identity; }
 h1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.9rem;
   font-size: clamp(3.1rem, 6vw, 4.25rem);
   line-height: 0.97;
   letter-spacing: -0.034em;
 }
-.chinese-name {
-  font: 400 0.29em/1.3 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.role { margin-top: 0.65rem; color: var(--ink); font-size: 1rem; font-weight: 600; }
-.role span { padding: 0 0.16rem; color: var(--muted); }
 .bio { grid-area: bio; margin-top: 1.1rem; max-width: 43rem; }
 .bio p + p { margin-top: 0.55rem; }
 .contact {
@@ -163,8 +151,36 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 2.65rem); line-height: 1.1; letter-spacing:
 .authors { margin-top: 0.39rem; font-size: 0.92rem; line-height: 1.48; }
 .paper-details { margin-top: 0.25rem; font-size: 0.88rem; line-height: 1.6; }
 .venue { color: var(--muted); font-style: italic; margin-right: 0.3rem; }
-.paper-details a { display: inline-block; margin-right: 0.18rem; text-decoration: none; }
-.paper-details a:hover { text-decoration: underline; }
+.paper-details a, .bib summary {
+  display: inline-block;
+  margin-right: 0.18rem;
+  color: var(--link);
+  text-decoration: none;
+}
+.paper-details a:hover, .bib summary:hover { text-decoration: underline; }
+.bib { display: inline; }
+.bib summary { cursor: pointer; list-style: none; }
+.bib summary::-webkit-details-marker { display: none; }
+.bib summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.bib[open] { display: block; }
+.bib pre {
+  margin: 0.35rem 0;
+  padding: 0.65rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  background: white;
+  font: 0.8rem/1.45 ui-monospace, monospace;
+}
+.visually-hidden, .clipboard-source {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
 
 .background { border-top: 1px solid var(--line); padding-top: 2rem; }
 .entries, .background-columns { margin-top: 1.15rem; }
@@ -211,9 +227,7 @@ footer {
     padding-block: 2rem 1.5rem;
   }
   .portrait { margin-top: 0; }
-  h1 { font-size: clamp(2.55rem, 8vw, 3.5rem); gap: 0 0.55rem; }
-  .chinese-name { font-size: 0.31em; }
-  .role { margin-top: 0.4rem; font-size: 0.91rem; line-height: 1.4; }
+  h1 { font-size: clamp(2.55rem, 8vw, 3.5rem); }
   .bio { margin-top: 1.05rem; }
   .contact { margin-top: 0.7rem; column-gap: 1.1rem; }
   .sections { column-gap: 1.15rem; }
@@ -230,7 +244,7 @@ footer {
 
 @media (max-width: 510px) {
   .page { width: calc(100% - 2.25rem); }
-  .sections { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.5rem; }
+  .sections { column-gap: 0.8rem; }
   .sections a { font-size: 0.82rem; }
   .paper {
     display: flow-root;
