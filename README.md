@@ -1,6 +1,6 @@
 # Bowen Xue
 
-Personal academic homepage for Bowen Xue, a postdoctoral researcher at NVIDIA Research and a PhD candidate in Computer Science at the University of Manchester.
+Personal academic homepage for Bowen Xue, a postdoctoral researcher at NVIDIA Research. He earned his PhD in Computer Science from the University of Manchester in November 2026.
 
 Website: https://bowenxueai.github.io/
 
