@@ -1,876 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bowen Xue</title>
-    <meta name="description" content="Bowen Xue is a Ph.D. candidate at the University of Manchester and research intern at NVIDIA, working on neural rendering, neural materials, SVBRDF generation, diffusion models, and video generation.">
-    <meta name="author" content="Bowen Xue">
-    <meta name="robots" content="index, follow">
-    <meta name="keywords" content="Bowen Xue, neural rendering, neural materials, SVBRDF, material synthesis, diffusion models, computer graphics, VideoNeuMat">
-    <link rel="canonical" href="https://bowenxueai.github.io/">
-    <link rel="sitemap" type="application/xml" href="https://bowenxueai.github.io/sitemap.xml">
-    <link rel="me" href="https://github.com/bowenxueai">
-    <link rel="me" href="https://scholar.google.com/citations?user=AuyaagEAAAAJ&hl=en">
-    <meta property="og:title" content="Bowen Xue">
-    <meta property="og:description" content="Ph.D. candidate in Computer Science at the University of Manchester and research intern at NVIDIA. Research in neural rendering, neural materials, material synthesis, and video generation.">
-    <meta property="og:type" content="profile">
-    <meta property="og:url" content="https://bowenxueai.github.io/">
-    <meta property="og:image" content="https://bowenxueai.github.io/assets/bowen_xue_portrait.jpg">
-    <meta property="og:site_name" content="Bowen Xue">
-    <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Bowen Xue",
-        "url": "https://bowenxueai.github.io/",
-        "image": "https://bowenxueai.github.io/assets/bowen_xue_portrait.jpg",
-        "mainEntityOfPage": "https://bowenxueai.github.io/",
-        "affiliation": {
-            "@type": "CollegeOrUniversity",
-            "name": "University of Manchester"
-        },
-        "worksFor": {
-            "@type": "Organization",
-            "name": "NVIDIA"
-        },
-        "jobTitle": "Ph.D. Candidate in Computer Science",
-        "email": "mailto:bowen.xue@postgrad.manchester.ac.uk",
-        "sameAs": [
-            "https://github.com/bowenxueai",
-            "https://scholar.google.com/citations?user=AuyaagEAAAAJ&hl=en"
-        ],
-        "knowsAbout": [
-            "Computer graphics",
-            "Neural rendering",
-            "Neural materials",
-            "SVBRDF generation",
-            "Diffusion models",
-            "Video generation"
-        ]
-    }
-    </script>
-    <style>
-        :root {
-            --bg: #fbfbfa;
-            --paper: #ffffff;
-            --ink: #1f2328;
-            --muted: #5d6773;
-            --line: #e4e7eb;
-            --accent: #1f5f8f;
-            --accent-dark: #153f61;
-            --accent-soft: #eef6fb;
-            --shadow: 0 12px 30px rgba(31, 35, 40, 0.07);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        body {
-            margin: 0;
-            color: var(--ink);
-            background: var(--bg);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.58;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            color: var(--accent-dark);
-            text-decoration: underline;
-        }
-
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            border-bottom: 1px solid var(--line);
-            background: rgba(251, 251, 250, 0.92);
-            backdrop-filter: blur(14px);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 13px 24px;
-        }
-
-        .brand {
-            color: var(--ink);
-            font-weight: 700;
-            letter-spacing: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            font-size: 0.92rem;
-        }
-
-        .page {
-            display: grid;
-            grid-template-columns: 250px minmax(0, 1fr);
-            gap: 42px;
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 42px 24px 58px;
-        }
-
-        .profile {
-            align-self: start;
-            position: sticky;
-            top: 78px;
-        }
-
-        .portrait {
-            display: block;
-            width: 168px;
-            height: 168px;
-            margin-bottom: 24px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            background: var(--paper);
-            box-shadow: var(--shadow);
-            object-fit: cover;
-            object-position: center 42%;
-        }
-
-        .profile h1 {
-            margin: 0 0 6px;
-            font-size: 2.05rem;
-            line-height: 1.1;
-        }
-
-        .role {
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 0.98rem;
-        }
-
-        .profile-meta {
-            display: grid;
-            gap: 6px;
-            margin: 18px 0 22px;
-            color: var(--muted);
-            font-size: 0.93rem;
-        }
-
-        .profile-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 36px;
-            padding: 7px 12px;
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            background: var(--paper);
-            color: var(--ink);
-            font-size: 0.9rem;
-            font-weight: 650;
-            text-decoration: none;
-        }
-
-        .button:hover {
-            border-color: rgba(36, 92, 138, 0.45);
-            color: var(--accent-dark);
-            text-decoration: none;
-        }
-
-        .button.primary {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .button.primary:hover {
-            background: var(--accent-dark);
-            color: #ffffff;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: transparent;
-            color: #38424c;
-            padding: 4px 9px;
-            font-size: 0.81rem;
-            line-height: 1.25;
-        }
-
-        main {
-            min-width: 0;
-        }
-
-        .profile,
-        .intro,
-        .section,
-        .news-item,
-        .paper,
-        .featured,
-        .item {
-            min-width: 0;
-        }
-
-        .intro {
-            padding: 18px 0 28px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .kicker {
-            margin: 0 0 10px;
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 750;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .intro h2 {
-            max-width: 800px;
-            margin: 0;
-            font-size: 1.82rem;
-            line-height: 1.18;
-            letter-spacing: 0;
-        }
-
-        .intro p {
-            max-width: 760px;
-            margin: 14px 0 0;
-            color: var(--muted);
-            font-size: 1rem;
-        }
-
-        .section {
-            padding: 30px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .section-title {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 18px;
-            margin-bottom: 16px;
-        }
-
-        .section-title h2 {
-            margin: 0;
-            font-size: 1.24rem;
-            letter-spacing: 0;
-        }
-
-        .section-title span {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .featured {
-            display: grid;
-            grid-template-columns: 190px minmax(0, 1fr);
-            gap: 20px;
-            align-items: start;
-            padding: 0;
-        }
-
-        .featured img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid var(--line);
-            background: #eeeeea;
-        }
-
-        .featured h3 {
-            margin: 0 0 8px;
-            font-size: 1.14rem;
-            line-height: 1.28;
-        }
-
-        .venue {
-            margin: 0 0 8px;
-            color: var(--accent-dark);
-            font-weight: 700;
-        }
-
-        .authors {
-            margin: 0 0 12px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .summary {
-            margin: 0 0 16px;
-            color: #424b55;
-        }
-
-        .link-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .paper-list {
-            display: grid;
-            gap: 16px;
-        }
-
-        .news-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .news-item {
-            display: grid;
-            grid-template-columns: 118px minmax(0, 1fr);
-            gap: 16px;
-            padding: 8px 0;
-        }
-
-        .news-item time {
-            color: var(--accent-dark);
-            font-size: 0.92rem;
-            font-weight: 800;
-        }
-
-        .news-item p {
-            margin: 0;
-            color: #424b55;
-        }
-
-        .paper {
-            display: grid;
-            grid-template-columns: 92px minmax(0, 1fr);
-            gap: 18px;
-            padding: 15px 0;
-        }
-
-        .paper + .paper {
-            border-top: 1px solid rgba(32, 33, 36, 0.1);
-        }
-
-        .year {
-            color: var(--accent-dark);
-            font-weight: 800;
-            font-size: 0.95rem;
-        }
-
-        .paper h3 {
-            margin: 0 0 5px;
-            font-size: 1.06rem;
-            line-height: 1.35;
-        }
-
-        .paper p {
-            margin: 0 0 7px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .paper .links a {
-            margin-right: 14px;
-            font-size: 0.92rem;
-            font-weight: 650;
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 26px;
-        }
-
-        .timeline {
-            display: grid;
-            gap: 16px;
-        }
-
-        .item {
-            padding: 0 0 14px;
-            border-bottom: 1px solid var(--line);
-            background: transparent;
-        }
-
-        .timeline .item:last-child,
-        .service-grid .item:last-child {
-            border-bottom: 0;
-        }
-
-        .item h3 {
-            margin: 0 0 4px;
-            font-size: 1rem;
-        }
-
-        .item-date {
-            margin: 0 0 6px;
-            color: var(--accent-dark);
-            font-size: 0.88rem;
-            font-weight: 750;
-        }
-
-        .item p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .note {
-            margin: 18px 0 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        footer {
-            padding: 26px 0 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 920px) {
-            .page {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .profile {
-                position: static;
-                display: grid;
-                grid-template-columns: 120px minmax(0, 1fr);
-                column-gap: 22px;
-                align-items: center;
-            }
-
-            .portrait {
-                width: 120px;
-                height: 120px;
-                margin-bottom: 0;
-                font-size: 2.35rem;
-            }
-
-            .profile h1,
-            .role,
-            .profile-meta,
-            .profile-actions,
-            .tags {
-                grid-column: 2;
-            }
-
-            .profile h1 {
-                grid-row: 1;
-            }
-
-            .role {
-                grid-row: 2;
-            }
-
-            .profile-meta {
-                grid-row: 3;
-                margin: 10px 0 14px;
-            }
-
-            .profile-actions {
-                grid-row: 4;
-            }
-
-            .tags {
-                grid-row: 5;
-            }
-
-            .intro h2 {
-                font-size: 1.9rem;
-            }
-
-            .featured,
-            .two-col {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 620px) {
-            .nav {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 10px;
-                padding: 13px 18px;
-            }
-
-            .nav-links {
-                width: 100%;
-                gap: 12px;
-                overflow-x: auto;
-                padding-bottom: 2px;
-            }
-
-            .page {
-                width: min(100vw, 390px);
-                max-width: min(100vw, 390px);
-                margin: 0;
-                padding: 30px 18px 48px;
-                overflow: hidden;
-            }
-
-            main,
-            .profile,
-            .profile-meta,
-            .profile-actions,
-            .tags,
-            .intro,
-            .intro h2,
-            .intro p,
-            .section,
-            .news-list,
-            .news-item,
-            .news-item p,
-            .paper-list,
-            .timeline,
-            .two-col {
-                width: 100%;
-                max-width: min(calc(100vw - 36px), 354px);
-            }
-
-            .tag {
-                max-width: 100%;
-            }
-
-            .profile {
-                display: block;
-            }
-
-            .portrait {
-                width: 112px;
-                height: 112px;
-                margin-bottom: 18px;
-                font-size: 2.15rem;
-            }
-
-            .profile-actions {
-                margin-bottom: 18px;
-            }
-
-            .intro {
-                padding-top: 16px;
-            }
-
-            .intro h2 {
-                font-size: 1.5rem;
-            }
-
-            .intro p,
-            .news-item p,
-            .paper p,
-            .summary,
-            .authors,
-            .item p {
-                overflow-wrap: break-word;
-            }
-
-            .section-title {
-                display: block;
-            }
-
-            .section-title span {
-                display: block;
-                margin-top: 4px;
-            }
-
-            .featured {
-                padding: 14px;
-            }
-
-            .paper {
-                grid-template-columns: 1fr;
-                gap: 6px;
-            }
-
-            .news-item {
-                grid-template-columns: 1fr;
-                gap: 3px;
-            }
-
-            .service-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bowen Xue | Computer Graphics &amp; Neural Rendering</title>
+  <meta name="description" content="Bowen Xue is a postdoctoral researcher at NVIDIA Research and a PhD candidate at the University of Manchester. His research spans neural materials, generative video and 3D reconstruction.">
+  <meta name="author" content="Bowen Xue">
+  <link rel="canonical" href="https://bowenxueai.github.io/">
+  <link rel="sitemap" type="application/xml" href="https://bowenxueai.github.io/sitemap.xml">
+  <link rel="me" href="https://github.com/bowenxueai">
+  <link rel="me" href="https://scholar.google.com/citations?user=AuyaagEAAAAJ&amp;hl=en">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Bowen Xue">
+  <meta property="og:description" content="Postdoctoral researcher at NVIDIA Research and PhD candidate at the University of Manchester, working on neural materials, generative video and editable 3D scenes.">
+  <meta property="og:url" content="https://bowenxueai.github.io/">
+  <meta property="og:image" content="https://bowenxueai.github.io/assets/bowen_xue_portrait.jpg">
+  <meta property="og:image:alt" content="Portrait of Bowen Xue">
+  <meta property="og:site_name" content="Bowen Xue">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bowen Xue",
+    "alternateName": "薛博文",
+    "url": "https://bowenxueai.github.io/",
+    "mainEntityOfPage": "https://bowenxueai.github.io/",
+    "image": "https://bowenxueai.github.io/assets/bowen_xue_portrait.jpg",
+    "jobTitle": "Postdoctoral Researcher",
+    "worksFor": { "@type": "Organization", "name": "NVIDIA Research" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Manchester" },
+    "email": "mailto:bowen.xue@postgrad.manchester.ac.uk",
+    "sameAs": [
+      "https://github.com/bowenxueai",
+      "https://scholar.google.com/citations?user=AuyaagEAAAAJ&hl=en",
+      "https://www.linkedin.com/in/bowen-xue-b30a54256/"
+    ],
+    "knowsAbout": ["Computer graphics", "Neural rendering", "Neural materials", "Video generation", "3D reconstruction"]
+  }
+  </script>
 </head>
 <body>
-    <header class="site-header">
-        <nav class="nav" aria-label="Primary">
-            <a class="brand" href="/">Bowen Xue</a>
-            <div class="nav-links">
-                <a href="#research">Research</a>
-                <a href="#publications">Publications</a>
-                <a href="#experience">Experience</a>
-                <a href="#cv">CV</a>
-                <a href="https://bowenxueai.github.io/VideoNeuMat/">VideoNeuMat</a>
-            </div>
-        </nav>
+  <a class="skip" href="#publications">Skip to publications</a>
+  <div class="page">
+    <header class="profile" id="research" aria-labelledby="name">
+      <img class="portrait" src="assets/bowen_xue_portrait.jpg" width="1592" height="1594" alt="Portrait of Bowen Xue">
+      <div class="identity">
+        <h1 id="name">Bowen Xue <span class="chinese-name" lang="zh-Hans">薛博文</span></h1>
+        <p class="role">Postdoctoral Researcher <span aria-hidden="true">·</span> NVIDIA Research</p>
+      </div>
+      <div class="bio">
+        <p>I work with <a href="https://miloshasan.net/">Miloš Hašan</a> in NVIDIA’s <a href="https://research.nvidia.com/labs/rtr/">Real-Time Graphics Research</a> group. I am also a PhD candidate in computer science at the University of Manchester, advised by <a href="https://research.manchester.ac.uk/en/persons/zahra.montazeri">Zahra Montazeri</a>.</p>
+        <p>My research connects computer graphics and generative video. I build models that turn images, videos and text into materials you can relight and 3D scenes you can edit.</p>
+      </div>
+      <ul class="contact" aria-label="Contact and profiles">
+        <li><a href="mailto:bowen.xue@postgrad.manchester.ac.uk">Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=AuyaagEAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://github.com/bowenxueai">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/bowen-xue-b30a54256/">LinkedIn</a></li>
+      </ul>
     </header>
 
-    <div class="page">
-        <aside class="profile" aria-label="Profile">
-            <img class="portrait" src="assets/bowen_xue_portrait.jpg" alt="Portrait of Bowen Xue">
-            <h1>Bowen Xue</h1>
-            <p class="role">Ph.D. Candidate in Computer Science<br>University of Manchester</p>
-            <div class="profile-meta">
-                <span>Research Intern, NVIDIA</span>
-                <span>Computer Graphics and Neural Rendering</span>
-                <span>Manchester, United Kingdom</span>
-                <a href="mailto:bowen.xue@postgrad.manchester.ac.uk">bowen.xue@postgrad.manchester.ac.uk</a>
-            </div>
-            <div class="profile-actions">
-                <a class="button primary" href="https://bowenxueai.github.io/VideoNeuMat/">Project</a>
-                <a class="button" href="https://scholar.google.com/citations?user=AuyaagEAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-                <a class="button" href="https://github.com/bowenxueai" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="tags" aria-label="Research interests">
-                <span class="tag">Neural materials</span>
-                <span class="tag">SVBRDF</span>
-                <span class="tag">Video diffusion</span>
-                <span class="tag">Inverse rendering</span>
-                <span class="tag">Physically based rendering</span>
-            </div>
-        </aside>
+    <nav class="sections" aria-label="On this page">
+      <a href="#publications">Publications</a>
+      <a href="#preprints">arXiv preprints</a>
+      <a href="#experience">Experience</a>
+      <a href="#cv">Education &amp; service</a>
+    </nav>
 
-        <main>
-            <section class="intro" id="research">
-                <p class="kicker">Research</p>
-                <h2>Neural material generation and inverse rendering for graphics assets.</h2>
-                <p>
-                    I work on computer graphics, neural rendering, and generative models, with a focus on extracting and synthesizing physically meaningful material appearance from images and videos. My recent research studies how generative video models can be used as material priors for 3D asset creation.
-                </p>
-            </section>
+    <main>
+      <section class="papers-section" id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <ul class="papers">
+          <li>
+            <article class="paper" id="videoneumat">
+              <div class="paper-image">
+                <img src="assets/papers/videoneumat.webp" alt="Embroidered fabric rendered with the neural material reconstructed by VideoNeuMat" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">ACM SIGGRAPH <span class="date"><time datetime="2026">2026</time></span></p>
+                <h3><a href="https://research.nvidia.com/labs/rtr/publication/xue2026videoneumat/">VideoNeuMat: Neural Material Extraction from Generative Video Models</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong><sup>*</sup>, Saeed Hadadan<sup>*</sup>, Zheng Zeng, Fabrice Rousselle, Zahra Montazeri, Miloš Hašan <span class="credit">(* equal contribution)</span></p>
+                <p class="contribution">We reconstruct a reusable neural material from a generated video, so it can be applied to new shapes and lit from new directions.</p>
+                <ul class="resource-links" aria-label="Resources for VideoNeuMat: Neural Material Extraction from Generative Video Models">
+                  <li><a href="https://bowenxueai.github.io/VideoNeuMat/assets/videoneumat.pdf">Paper</a></li>
+                  <li><a href="https://bowenxueai.github.io/VideoNeuMat/">Project</a></li>
+                  <li><a href="https://github.com/bowenxueai/videoneumatcode">Code</a></li>
+                  <li><a href="https://arxiv.org/abs/2602.07272">arXiv</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="physics">
+              <div class="paper-image">
+                <img src="assets/papers/physics.webp" alt="Generated video frame showing an orange boot about to kick a football" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">ICML <span class="date"><time datetime="2026">2026</time></span></p>
+                <h3><a href="https://proceedings.mlr.press/v306/xue26d.html">Physics-Guided Motion Loss for Video Generation Model</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
+                <p class="contribution">Frequency-domain losses teach a video model how objects translate, rotate and change scale as they move.</p>
+                <ul class="resource-links" aria-label="Resources for Physics-Guided Motion Loss for Video Generation Model">
+                  <li><a href="https://proceedings.mlr.press/v306/xue26d.html">Proceedings</a></li>
+                  <li><a href="https://bowenxueai.github.io/Motion_aware_video_generative_model/">Project</a></li>
+                  <li><a href="https://arxiv.org/abs/2506.02244">arXiv</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="pbr">
+              <div class="paper-image">
+                <img src="assets/papers/pbr.webp" alt="A rendered living room with cushions, a sofa and a stack of books" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">Eurographics · Computer Graphics Forum <span class="date"><time datetime="2026">2026</time></span></p>
+                <h3><a href="https://diglib.eg.org/items/1db4a516-25ff-4cf0-8987-793ca0184962">PBR-Inspired Controllable Diffusion for Image Generation</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
+                <p class="contribution">Generating geometry and material buffers from text lets us change the lighting, objects and surface appearance before rendering an image.</p>
+                <ul class="resource-links" aria-label="Resources for PBR-Inspired Controllable Diffusion for Image Generation">
+                  <li><a href="https://diglib.eg.org/items/1db4a516-25ff-4cf0-8987-793ca0184962">Paper</a></li>
+                  <li><a href="https://arxiv.org/abs/2503.15147">arXiv</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="reflectance">
+              <div class="paper-image">
+                <img src="assets/papers/reflectance.webp" alt="A gold dragon in relief on a dark material generated by ReflectanceFusion" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">Eurographics Symposium on Rendering <span class="date"><time datetime="2024">2024</time></span></p>
+                <h3><a href="https://diglib.eg.org/items/bd1075f3-4f4b-410f-9159-2143b4e97e82">ReflectanceFusion: Diffusion-based text to SVBRDF Generation</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
+                <p class="contribution">A diffusion model translates text descriptions into maps of how a surface reflects light across its texture.</p>
+                <ul class="resource-links" aria-label="Resources for ReflectanceFusion: Diffusion-based text to SVBRDF Generation">
+                  <li><a href="https://diglib.eg.org/items/bd1075f3-4f4b-410f-9159-2143b4e97e82">Paper</a></li>
+                  <li><a href="https://github.com/bowenxueai/ReflectanceFusion-Diffusion-based-text-to-SVBRDF-Generation">Code</a></li>
+                  <li><a href="https://arxiv.org/abs/2406.14565">arXiv</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="hierarchical">
+              <div class="paper-image">
+                <img src="assets/papers/hierarchical.webp" alt="Close-up of a red and gold brocade material with fine woven detail" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">Computer Graphics Forum <span class="date"><time datetime="2024">2024</time></span></p>
+                <h3><a href="https://diglib.eg.org/items/d89843c5-8350-4d2c-b19d-e1479d7eb55f">A Hierarchical Architecture for Neural Materials</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Shuang Zhao, Henrik Wann Jensen, Zahra Montazeri</p>
+                <p class="contribution">A multiscale neural representation captures fine shadows and sharp highlights as a material moves closer to or farther from the camera.</p>
+                <ul class="resource-links" aria-label="Resources for A Hierarchical Architecture for Neural Materials">
+                  <li><a href="https://diglib.eg.org/items/d89843c5-8350-4d2c-b19d-e1479d7eb55f">Paper</a></li>
+                  <li><a href="https://github.com/bowenxueai/A-Hierarchical-Architecture-for-Neural-Materials">Code</a></li>
+                  <li><a href="https://arxiv.org/abs/2307.10135">arXiv</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
 
-            <section class="section" id="news" aria-labelledby="news-heading">
-                <div class="section-title">
-                    <h2 id="news-heading">News</h2>
-                    <span>Recent updates</span>
-                </div>
-                <div class="news-list">
-                    <div class="news-item">
-                        <time datetime="2026-05-04">May 4, 2026</time>
-                        <p>Started a research internship at NVIDIA; Motion Aware Video Generation Model was accepted to ICML 2026.</p>
-                    </div>
-                    <div class="news-item">
-                        <time datetime="2026-04">Apr 2026</time>
-                        <p>Launched the VideoNeuMat project page and personal academic homepage.</p>
-                    </div>
-                    <div class="news-item">
-                        <time datetime="2026">2026</time>
-                        <p>VideoNeuMat appears at ACM SIGGRAPH 2026.</p>
-                    </div>
-                    <div class="news-item">
-                        <time datetime="2026">2026</time>
-                        <p>PBR-Inspired Controllable Diffusion for Image Generation appears in Computer Graphics Forum, Eurographics 2026.</p>
-                    </div>
-                </div>
-            </section>
+      <section class="papers-section" id="preprints" aria-labelledby="preprints-heading">
+        <h2 id="preprints-heading">arXiv preprints</h2>
+        <ul class="papers">
+          <li>
+            <article class="paper" id="sceneanything">
+              <div class="paper-image">
+                <img src="assets/papers/sceneanything.webp" alt="A catamaran in a harbour reconstructed as an editable mesh scene" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">arXiv <span class="date"><time datetime="2026-11">November 2026</time></span></p>
+                <h3><a href="https://arxiv.org/abs/2611.25340">SceneAnything: Agentic Reconstruction of Large-Scale Mesh Scenes from a Single Video</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Saeed Hadadan, Fabrice Rousselle, Zahra Montazeri, Ravi Ramamoorthi, Miloš Hašan</p>
+                <p class="contribution">Agents turn a video into an editable Blender scene, using camera, depth and segmentation estimates to place and build its parts.</p>
+                <ul class="resource-links" aria-label="Resources for SceneAnything: Agentic Reconstruction of Large-Scale Mesh Scenes from a Single Video">
+                  <li><a href="https://arxiv.org/abs/2611.25340">arXiv</a></li>
+                  <li><a href="https://arxiv.org/pdf/2611.25340">PDF</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="videorng">
+              <div class="paper-image">
+                <img src="assets/papers/videorng.webp" alt="Fur, feathers and other generated objects lit together in a virtual studio" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">arXiv <span class="date"><time datetime="2026-11">November 2026</time></span></p>
+                <h3><a href="https://arxiv.org/abs/2611.25338">VideoRNG: Relightable Neural Gaussians from Generative Video Models</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Saeed Hadadan, Fabrice Rousselle, Ravi Ramamoorthi, Zahra Montazeri, Miloš Hašan</p>
+                <p class="contribution">A generated turntable video becomes a 3D Gaussian asset whose appearance responds to changes in viewpoint and illumination.</p>
+                <ul class="resource-links" aria-label="Resources for VideoRNG: Relightable Neural Gaussians from Generative Video Models">
+                  <li><a href="https://arxiv.org/abs/2611.25338">arXiv</a></li>
+                  <li><a href="https://arxiv.org/pdf/2611.25338">PDF</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="paper" id="latent-frequency">
+              <div class="paper-image chart">
+                <img src="assets/papers/latent-frequency.webp" alt="Bar chart comparing the outcomes of latent frequency edits across four video autoencoders" loading="lazy" decoding="async">
+              </div>
+              <div class="paper-text">
+                <p class="venue">arXiv <span class="date"><time datetime="2026-08">August 2026</time></span></p>
+                <h3><a href="https://arxiv.org/abs/2608.07569">Latent-Frequency Validity: Fast Spectral Editing with Screened Video-VAE Transfer Operators</a></h3>
+                <p class="authors"><strong>Bowen Xue</strong>, Jiafeng Xiong, Xin Quan</p>
+                <p class="contribution">We test which frequency edits can be applied directly inside a video autoencoder while preserving the intended edit in the decoded video.</p>
+                <ul class="resource-links" aria-label="Resources for Latent-Frequency Validity: Fast Spectral Editing with Screened Video-VAE Transfer Operators">
+                  <li><a href="https://arxiv.org/abs/2608.07569">arXiv</a></li>
+                  <li><a href="https://arxiv.org/pdf/2608.07569">PDF</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
 
-            <section class="section" aria-labelledby="featured-heading">
-                <div class="section-title">
-                    <h2 id="featured-heading">Featured Project</h2>
-                    <span>ACM SIGGRAPH 2026</span>
-                </div>
-                <article class="featured">
-                    <a href="https://bowenxueai.github.io/VideoNeuMat/">
-                        <img src="assets/videoneumat_teaser.jpg" alt="VideoNeuMat examples showing reconstructed neural materials from generative video models">
-                    </a>
-                    <div>
-                        <h3>VideoNeuMat: Neural Material Extraction from Generative Video Models</h3>
-                        <p class="venue">ACM SIGGRAPH 2026</p>
-                        <p class="authors">Bowen Xue, Saeed Hadadan, Zheng Zeng, Fabrice Rousselle, Zahra Montazeri, Milos Hasan</p>
-                        <p class="summary">
-                            VideoNeuMat reconstructs neural materials from generative video observations, enabling high-resolution appearance, relighting, and geometry-aware material transfer for graphics workflows.
-                        </p>
-                        <div class="link-row">
-                            <a class="button primary" href="https://bowenxueai.github.io/VideoNeuMat/">Project page</a>
-                            <a class="button" href="https://github.com/bowenxueai/VideoNeuMat/releases/download/full-resolution/VideoNeuMat_SIG_2026_full_resolution.pdf" target="_blank" rel="noopener">Paper</a>
-                            <a class="button" href="https://github.com/bowenxueai/VideoNeuMat" target="_blank" rel="noopener">Code</a>
-                        </div>
-                    </div>
-                </article>
-            </section>
+      <section class="background" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <dl class="entries">
+          <div>
+            <dt>NVIDIA Research</dt>
+            <dd><span>Postdoctoral Researcher</span><span class="years">Sep 2026–present</span></dd>
+            <dd><span>Research Scientist Intern</span><span class="years">May–Sep 2026</span></dd>
+          </div>
+          <div>
+            <dt>Lumirithmic</dt>
+            <dd><span>Research Intern, facial appearance and inverse rendering</span><span class="years">Apr 2025–Apr 2026</span></dd>
+          </div>
+          <div>
+            <dt>Autowise.ai</dt>
+            <dd><span>Autonomous Driving Engineer</span><span class="years">Nov 2023–Dec 2024</span></dd>
+          </div>
+          <div>
+            <dt>Drone Defence Ltd</dt>
+            <dd><span>Research Intern, radio-frequency sensing</span><span class="years">Jul–Sep 2020</span></dd>
+          </div>
+        </dl>
+      </section>
 
-            <section class="section" id="publications" aria-labelledby="publications-heading">
-                <div class="section-title">
-                    <h2 id="publications-heading">Publications</h2>
-                    <span>Graphics, materials, and generative models</span>
-                </div>
-                <div class="paper-list">
-                    <article class="paper">
-                        <div class="year">2026</div>
-                        <div>
-                            <h3>VideoNeuMat: Neural Material Extraction from Generative Video Models</h3>
-                            <p>Bowen Xue, Saeed Hadadan, Zheng Zeng, Fabrice Rousselle, Zahra Montazeri, Milos Hasan</p>
-                            <p><strong>ACM SIGGRAPH 2026</strong></p>
-                            <div class="links">
-                                <a href="https://bowenxueai.github.io/VideoNeuMat/">Project</a>
-                                <a href="https://github.com/bowenxueai/VideoNeuMat/releases/download/full-resolution/VideoNeuMat_SIG_2026_full_resolution.pdf" target="_blank" rel="noopener">Paper</a>
-                                <a href="https://github.com/bowenxueai/VideoNeuMat" target="_blank" rel="noopener">Code</a>
-                            </div>
-                        </div>
-                    </article>
+      <section class="background" id="cv" aria-labelledby="cv-heading">
+        <h2 id="cv-heading">Education &amp; service</h2>
+        <div class="background-columns">
+          <div>
+            <h3>Education</h3>
+            <dl class="degrees">
+              <div>
+                <dt>University of Manchester</dt>
+                <dd>PhD candidate in Computer Science<br><span class="years">2022–present · Expected December 2026</span></dd>
+              </div>
+              <div>
+                <dt>University of Nottingham</dt>
+                <dd>MSc in Communication and Computer Engineering, with distinction<br><span class="years">2019–2020</span></dd>
+              </div>
+              <div>
+                <dt>University of Electronic Science and Technology of China</dt>
+                <dd>BEng in Communication Engineering<br><span class="years">2014–2018</span></dd>
+              </div>
+            </dl>
+          </div>
+          <div>
+            <h3>Teaching &amp; service</h3>
+            <dl class="degrees">
+              <div>
+                <dt>University of Manchester</dt>
+                <dd>Graduate Teaching Assistant. Received the GTA Teaching Award in 2024.</dd>
+              </div>
+              <div>
+                <dt>Advance HE</dt>
+                <dd>Associate Fellow (AFHEA).</dd>
+              </div>
+              <div>
+                <dt>Peer review</dt>
+                <dd>Eurographics, SIGGRAPH, SIGGRAPH Asia, and <i>Swarm and Evolutionary Computation</i>.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
 
-                    <article class="paper">
-                        <div class="year">2026</div>
-                        <div>
-                            <h3>Motion Aware Video Generation Model</h3>
-                            <p>Bowen Xue, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
-                            <p><strong>ICML 2026</strong></p>
-                            <div class="links">
-                                <a href="https://arxiv.org/abs/2506.02244" target="_blank" rel="noopener">Paper</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="paper">
-                        <div class="year">2026</div>
-                        <div>
-                            <h3>PBR-Inspired Controllable Diffusion for Image Generation</h3>
-                            <p>Bowen Xue, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
-                            <p><strong>Computer Graphics Forum, Eurographics 2026</strong></p>
-                            <div class="links">
-                                <a href="https://arxiv.org/abs/2503.15147" target="_blank" rel="noopener">Paper</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="paper">
-                        <div class="year">2024</div>
-                        <div>
-                            <h3>ReflectanceFusion: Diffusion-based Text to SVBRDF Generation</h3>
-                            <p>Bowen Xue, Giuseppe Claudio Guarnera, Shuang Zhao, Zahra Montazeri</p>
-                            <p><strong>Eurographics Symposium on Rendering</strong></p>
-                            <div class="links">
-                                <a href="https://diglib.eg.org/items/bd1075f3-4f4b-410f-9159-2143b4e97e82" target="_blank" rel="noopener">Paper</a>
-                                <a href="https://github.com/bowenxueai/ReflectanceFusion-Diffusion-based-text-to-SVBRDF-Generation" target="_blank" rel="noopener">Code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="paper">
-                        <div class="year">2024</div>
-                        <div>
-                            <h3>A Hierarchical Architecture for Neural Materials</h3>
-                            <p>Bowen Xue, Shuang Zhao, Henrik Wann Jensen, Zahra Montazeri</p>
-                            <p><strong>Computer Graphics Forum, 43(6)</strong></p>
-                            <div class="links">
-                                <a href="https://onlinelibrary.wiley.com/doi/10.1111/cgf.15116?af=R" target="_blank" rel="noopener">Paper</a>
-                                <a href="https://github.com/bowenxueai/A-Hierarchical-Architecture-for-Neural-Materials" target="_blank" rel="noopener">Code</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section class="section" id="experience" aria-labelledby="experience-heading">
-                <div class="section-title">
-                    <h2 id="experience-heading">Experience</h2>
-                    <span>Research and industry</span>
-                </div>
-                <div class="timeline">
-                    <article class="item">
-                        <h3>NVIDIA</h3>
-                        <p class="item-date">May 2026 - Present</p>
-                        <p>Research intern working on graphics, neural rendering, and generative models.</p>
-                    </article>
-                    <article class="item">
-                        <h3>Lumirithmic, London</h3>
-                        <p class="item-date">Apr 2025 - Apr 2026</p>
-                        <p>Research intern on facial subsurface scattering, Monte Carlo rendering, and diffusion-based inverse modeling.</p>
-                    </article>
-                    <article class="item">
-                        <h3>Autowise.ai, UK</h3>
-                        <p class="item-date">Nov 2023 - Dec 2024</p>
-                        <p>Autonomous vehicle testing and research internship.</p>
-                    </article>
-                    <article class="item">
-                        <h3>Drone Defence Ltd, UK</h3>
-                        <p class="item-date">Jul 2020 - Sep 2020</p>
-                        <p>GPU-enabled wide-bandwidth RF sensor for an AI anti-drone platform.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section class="section" id="cv" aria-labelledby="cv-heading">
-                <div class="section-title">
-                    <h2 id="cv-heading">Education and Service</h2>
-                    <span>CV summary</span>
-                </div>
-                <div class="two-col">
-                    <div class="timeline">
-                        <article class="item">
-                            <h3>University of Manchester</h3>
-                            <p class="item-date">Sep 2022 - Present</p>
-                        </article>
-                        <article class="item">
-                            <h3>University of Nottingham</h3>
-                            <p class="item-date">Sep 2019 - Dec 2020</p>
-                        </article>
-                        <article class="item">
-                            <h3>University of Electronic Science and Technology of China</h3>
-                            <p class="item-date">Sep 2014 - Jul 2018</p>
-                        </article>
-                    </div>
-                    <div class="service-grid">
-                        <article class="item">
-                            <h3>Academic Service</h3>
-                            <p>Reviewer for Eurographics, SIGGRAPH, SIGGRAPH Asia, and Swarm and Evolutionary Computation.</p>
-                        </article>
-                        <article class="item">
-                            <h3>Teaching</h3>
-                            <p>Graduate teaching assistant at the University of Manchester. GTA Teaching Award, 2024.</p>
-                        </article>
-                        <article class="item">
-                            <h3>Membership</h3>
-                            <p>Associate Fellow, Higher Education Academy, UK.</p>
-                        </article>
-                    </div>
-                </div>
-                <p class="note">Last updated: May 2026.</p>
-            </section>
-
-            <footer>
-                <p>Copyright 2026 Bowen Xue. Built as a static GitHub Pages site.</p>
-            </footer>
-        </main>
-    </div>
+    <footer>
+      <span>© 2026 Bowen Xue</span>
+      <a href="#research">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
 </body>
 </html>
